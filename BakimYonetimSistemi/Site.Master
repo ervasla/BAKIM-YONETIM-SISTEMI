@@ -1,0 +1,87 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="BakimYonetimSistemi.Site" %>
+<!DOCTYPE html>
+<html lang="tr">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="~/favicon.ico" runat="server" />
+    <link rel="stylesheet" href="~/Content/bootstrap.min.css" runat="server" />
+    <link rel="stylesheet" href="~/Content/fontawesome/css/all.min.css" runat="server" />
+    <link rel="stylesheet" href="~/Content/bakim.css?v=1" runat="server" />
+    <asp:ContentPlaceHolder ID="HeadIcerik" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server" enctype="multipart/form-data">
+
+        <!-- Yan menü -->
+        <nav class="yan-menu" id="yanMenu" aria-label="Ana menü">
+            <a class="marka" href="<%= ResolveUrl("~/Anasayfa") %>">
+                <span class="marka-logo"><i class="fa-solid fa-screwdriver-wrench"></i></span>
+                <span>
+                    <span class="marka-ad d-block">BAKIM ONARIM</span>
+                    <span class="marka-alt">Yönetim Sistemi</span>
+                </span>
+            </a>
+            <asp:Literal ID="litMenu" runat="server" />
+            <div class="alt-bilgi">
+                <a href="<%= ResolveUrl("~/KvkkAydinlatma") %>">KVKK Aydınlatma Metni</a><br />
+                &copy; <%= DateTime.Now.Year %> Bakım Onarım Yönetim Sistemi
+            </div>
+        </nav>
+        <div class="menu-ortu" id="menuOrtu"></div>
+
+        <div class="ana-alan">
+            <!-- Üst bar -->
+            <header class="ust-bar">
+                <button type="button" class="ikon-buton menu-ac" id="menuAc" aria-label="Menüyü aç">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <h1 class="sayfa-basligi"><%: SayfaBasligi %></h1>
+
+                <a class="ikon-buton" href="<%= ResolveUrl("~/Bildirimler") %>" aria-label="Bildirimler" title="Bildirimler">
+                    <i class="fa-regular fa-bell"></i>
+                    <asp:Literal ID="litBildirimSayaci" runat="server" />
+                </a>
+                <a class="profil-rozet" href="<%= ResolveUrl("~/Profil") %>" title="Profilim">
+                    <span class="avatar"><asp:Literal ID="litBasharf" runat="server" /></span>
+                    <span class="metin">
+                        <span class="ad d-block"><asp:Literal ID="litAdSoyad" runat="server" /></span>
+                        <span class="rol"><asp:Literal ID="litRol" runat="server" /></span>
+                    </span>
+                </a>
+                <asp:LinkButton ID="lnkCikis" runat="server" CssClass="ikon-buton" OnClick="lnkCikis_Click"
+                    ToolTip="Güvenli Çıkış" CausesValidation="false">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                </asp:LinkButton>
+            </header>
+
+            <main class="icerik">
+                <asp:ContentPlaceHolder ID="AnaIcerik" runat="server" />
+            </main>
+        </div>
+
+        <!-- Telefon alt gezinme çubuğu -->
+        <nav class="alt-gezinme" aria-label="Hızlı erişim">
+            <asp:Literal ID="litAltGezinme" runat="server" />
+            <a href="#" id="altMenuAc"><i class="fa-solid fa-bars"></i><span>Menü</span></a>
+        </nav>
+
+        <!-- İşlem sonucu mesajları -->
+        <div class="bildirim-alani">
+            <asp:Literal ID="litMesaj" runat="server" EnableViewState="false" />
+        </div>
+
+        <div class="cerez-bandi panel" id="cerezBandi" role="dialog" aria-live="polite">
+            <span>Bu sistem yalnızca oturumunuzu sürdürmek için zorunlu çerez kullanır. Ayrıntılar için
+                <a href="<%= ResolveUrl("~/KvkkAydinlatma#cerezler") %>">Çerez Politikası</a>.</span>
+            <button type="button" class="btn btn-sm btn-light ms-auto" id="cerezTamam">Anladım</button>
+        </div>
+    </form>
+
+    <script src="<%= ResolveUrl("~/Scripts/bootstrap.bundle.min.js") %>"></script>
+    <script src="<%= ResolveUrl("~/Scripts/bakim.js?v=2") %>"></script>
+    <asp:ContentPlaceHolder ID="SayfaScript" runat="server" />
+</body>
+</html>
