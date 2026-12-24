@@ -23,5 +23,7 @@ namespace BakimYonetimSistemi
         protected global::System.Web.UI.WebControls.Literal litToplam;
         protected global::System.Web.UI.WebControls.Repeater rptListe;
         protected global::System.Web.UI.WebControls.Panel pnlBos;
+        protected global::System.Web.UI.WebControls.Literal litModalBaslik;
+        protected global::System.Web.UI.WebControls.Literal litModalIcerik;
     }
 }

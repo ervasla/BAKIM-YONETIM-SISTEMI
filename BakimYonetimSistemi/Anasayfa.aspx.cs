@@ -26,6 +26,9 @@ namespace BakimYonetimSistemi
         protected void Page_Load(object sender, EventArgs e)
         {
             litKullanici.Text = Server.HtmlEncode(Kullanici.AdSoyad);
+            litProfilBasharf.Text = Server.HtmlEncode(Kullanici.Basharfler);
+            litProfilAdSoyad.Text = Server.HtmlEncode(Kullanici.AdSoyad);
+            litProfilRol.Text = Server.HtmlEncode(Kullanici.RolAdi);
 
             int okunmamis = Bildirim.OkunmamisSayisi(Kullanici.KullaniciId);
             litBildirimSayaci.Text = okunmamis > 0 ? "<span class=\"bildirim-sayaci\">" + okunmamis + "</span>" : "";

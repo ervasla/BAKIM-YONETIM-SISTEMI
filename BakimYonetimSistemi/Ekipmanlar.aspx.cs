@@ -117,6 +117,13 @@ namespace BakimYonetimSistemi
             DataRow r = Veritabani.Satir("SELECT * FROM EKIPMANLAR WHERE Ekipman_id = @id", "@id", id);
             if (r == null) return;
 
+            if (e.CommandName == "Arizalar")
+            {
+                litModalBaslik.Text = Bicim.Html(r["Ekipman_kodu"] + " - " + r["Ekipman_adi"]) + " — Arıza Kayıtları";
+                litModalIcerik.Text = TanimDetay.ArizaTablosuHtml(this, "EKIPMAN_ID = @e", "@e", id);
+                TanimDetay.ModalAc(this);
+                return;
+            }
             if (e.CommandName == "Duzenle")
             {
                 int? birim = r["Birim_id"] == DBNull.Value ? (int?)null : Convert.ToInt32(r["Birim_id"]);

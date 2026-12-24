@@ -40,6 +40,10 @@ namespace BakimYonetimSistemi
         protected global::System.Web.UI.WebControls.LinkButton btnIncelemeBasla;
         protected global::System.Web.UI.WebControls.PlaceHolder phDurumBildir;
         protected global::System.Web.UI.WebControls.RadioButtonList rblSonuc;
+        protected global::System.Web.UI.WebControls.Literal litDurumZorunluBilgi;
+        protected global::System.Web.UI.WebControls.PlaceHolder phOncekiSebep;
+        protected global::System.Web.UI.WebControls.Literal litOncekiSebep;
+        protected global::System.Web.UI.WebControls.PlaceHolder phSebepAlani;
         protected global::System.Web.UI.WebControls.TextBox txtSebep;
         protected global::System.Web.UI.WebControls.TextBox txtDetay;
         protected global::System.Web.UI.WebControls.FileUpload fuDurumFoto;

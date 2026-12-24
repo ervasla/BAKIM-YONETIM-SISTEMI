@@ -15,11 +15,23 @@ namespace BakimYonetimSistemi
             Response.Cache.SetNoStore();
             Response.Cache.SetExpires(DateTime.UtcNow.AddDays(-1));
 
-            if (IsPostBack) return;
+            if (IsPostBack)
+            {
+                string seciliEkipman = Request.Form[ddlEkipman.UniqueID];
+                EkipmanlariDoldur();
+                if (!string.IsNullOrEmpty(seciliEkipman) && ddlEkipman.Items.FindByValue(seciliEkipman) != null)
+                    ddlEkipman.SelectedValue = seciliEkipman;
+
+                string seciliAriza = Request.Form[ddlArizaKodu.UniqueID];
+                ArizaKodlariniDoldur();
+                if (!string.IsNullOrEmpty(seciliAriza) && ddlArizaKodu.Items.FindByValue(seciliAriza) != null)
+                    ddlArizaKodu.SelectedValue = seciliAriza;
+                return;
+            }
 
             ListeDoldur(ddlBirim, "SELECT Birim_id ID, Birim_adi AD FROM BIRIMLER WHERE Kayit_durum = 1 ORDER BY Birim_adi", "Birim seçiniz");
-            ListeDoldur(ddlArizaKodu, "SELECT Ariza_id ID, CONCAT(Ariza_kodu, ' - ', Ariza_adi) AD FROM ARIZA_KODLARI WHERE Kayit_durum = 1 ORDER BY Ariza_kodu", "Arıza türü seçiniz");
-            ListeDoldur(ddlEkipman, "SELECT Ekipman_id ID, CONCAT(Ekipman_kodu, ' - ', Ekipman_adi) AD FROM EKIPMANLAR WHERE Kayit_durum = 1 ORDER BY Ekipman_kodu", "-- Ekipman bağımsız / Genel alan --");
+            ArizaKodlariniDoldur();
+            EkipmanlariDoldur();
 
             // Kullanıcının kendi birimi varsayılan olarak seçilir
             object birim = Veritabani.Deger("SELECT BIRIM_ID FROM KULLANICI WHERE KULLANICI_ID = @k", "@k", Kullanici.KullaniciId);
@@ -28,6 +40,32 @@ namespace BakimYonetimSistemi
 
             txtArizaTarihi.Text = DateTime.Now.ToString("yyyy-MM-dd");
             txtArizaSaati.Text = DateTime.Now.ToString("HH:mm");
+        }
+
+        private void ArizaKodlariniDoldur()
+        {
+            ddlArizaKodu.Items.Clear();
+            ddlArizaKodu.Items.Add(new ListItem("Arıza türü seçiniz", ""));
+            foreach (DataRow r in Veritabani.Tablo(
+                "SELECT Ariza_id ID, Ariza_kodu KOD, CONCAT(Ariza_kodu, ' - ', Ariza_adi) AD FROM ARIZA_KODLARI WHERE Kayit_durum = 1 ORDER BY Ariza_kodu").Rows)
+            {
+                var item = new ListItem(r["AD"].ToString(), r["ID"].ToString());
+                item.Attributes["data-kod"] = r["KOD"].ToString();
+                ddlArizaKodu.Items.Add(item);
+            }
+        }
+
+        private void EkipmanlariDoldur()
+        {
+            ddlEkipman.Items.Clear();
+            ddlEkipman.Items.Add(new ListItem("-- Ekipman bağımsız / Genel alan --", ""));
+            foreach (DataRow r in Veritabani.Tablo(
+                "SELECT Ekipman_id ID, CONCAT(Ekipman_kodu, ' - ', Ekipman_adi) AD, Birim_id FROM EKIPMANLAR WHERE Kayit_durum = 1 ORDER BY Ekipman_kodu").Rows)
+            {
+                var item = new ListItem(r["AD"].ToString(), r["ID"].ToString());
+                item.Attributes["data-birim"] = r["Birim_id"] == DBNull.Value ? "" : r["Birim_id"].ToString();
+                ddlEkipman.Items.Add(item);
+            }
         }
 
         private static void ListeDoldur(DropDownList ddl, string sql, string bosMetin)

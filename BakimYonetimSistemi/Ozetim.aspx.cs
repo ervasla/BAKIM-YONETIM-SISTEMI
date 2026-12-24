@@ -58,7 +58,7 @@ namespace BakimYonetimSistemi
                 litAltBaslik.Text = "Üzerinizdeki işler ve yeni gelen arızalar.";
                 AnaIslem("~/GelenArizalar", "fa-inbox", "Gelen Arızalar");
                 kartlar.Add(Kart("Gelen Arıza", "SELECT COUNT(*) FROM TALEPLER WHERE KAYIT_DURUMU = 1 AND DURUM = 'ACIK' AND ATANAN_PERSONEL_ID IS NULL", "fa-inbox", "ikon-mavi", "~/GelenArizalar"));
-                kartlar.Add(Kart("Üzerimdeki İş", "SELECT COUNT(*) FROM TALEPLER WHERE KAYIT_DURUMU = 1 AND ATANAN_PERSONEL_ID = @k AND DURUM IN ('ATANDI','INCELENIYOR','DEVAM_EDIYOR')", "fa-screwdriver-wrench", "ikon-sari", "~/Islerim", id));
+                kartlar.Add(Kart("Bana Aktarılan", "SELECT COUNT(*) FROM TALEPLER WHERE KAYIT_DURUMU = 1 AND ATANAN_PERSONEL_ID = @k AND DURUM IN ('ATANDI','INCELENIYOR','DEVAM_EDIYOR')", "fa-screwdriver-wrench", "ikon-sari", "~/Islerim", id));
                 kartlar.Add(Kart("Acil İşim", "SELECT COUNT(*) FROM TALEPLER WHERE KAYIT_DURUMU = 1 AND ATANAN_PERSONEL_ID = @k AND ONCELIK_DURUMU = 'Acil' AND DURUM IN ('ATANDI','INCELENIYOR','DEVAM_EDIYOR')", "fa-bolt", "ikon-kirmizi", "~/Islerim", id));
                 kartlar.Add(Kart("Bu Ay Çözdüğüm", "SELECT COUNT(*) FROM TALEPLER WHERE KAYIT_DURUMU = 1 AND ATANAN_PERSONEL_ID = @k AND COZUM_TARIHI >= DATEFROMPARTS(YEAR(GETDATE()), MONTH(GETDATE()), 1)", "fa-circle-check", "ikon-yesil", "~/Islerim", id));
 
@@ -70,7 +70,7 @@ namespace BakimYonetimSistemi
             else if (k.DanismanMi)
             {
                 litAltBaslik.Text = "Değerlendirmenize sunulan arıza kayıtları.";
-                AnaIslem("~/DanismanIslerim", "fa-handshake", "Bana Aktarılanlar");
+                AnaIslem("~/DanismanIslerim", "fa-handshake", "Danışmana Aktarılanlar");
                 kartlar.Add(Kart("Değerlendirme Bekleyen", "SELECT COUNT(*) FROM TALEPLER WHERE KAYIT_DURUMU = 1 AND DANISMAN_ID = @k AND DURUM = 'DANISMANDA'", "fa-hourglass-half", "ikon-sari", "~/DanismanIslerim", id));
                 kartlar.Add(Kart("Çözdüğüm", "SELECT COUNT(*) FROM TALEPLER WHERE KAYIT_DURUMU = 1 AND DANISMAN_ID = @k AND DURUM IN ('COZULDU','KAPATILDI')", "fa-circle-check", "ikon-yesil", "~/DanismanIslerim", id));
                 kartlar.Add(Kart("Toplam Aktarılan", "SELECT COUNT(*) FROM TALEPLER WHERE KAYIT_DURUMU = 1 AND DANISMAN_ID = @k", "fa-folder-open", "ikon-gri", "~/DanismanIslerim", id));

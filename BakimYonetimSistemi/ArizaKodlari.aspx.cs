@@ -87,6 +87,13 @@ namespace BakimYonetimSistemi
             DataRow r = Veritabani.Satir("SELECT * FROM ARIZA_KODLARI WHERE Ariza_id = @id", "@id", id);
             if (r == null) return;
 
+            if (e.CommandName == "Arizalar")
+            {
+                litModalBaslik.Text = Bicim.Html(r["Ariza_kodu"] + " - " + r["Ariza_adi"]) + " — Arıza Kayıtları";
+                litModalIcerik.Text = TanimDetay.ArizaTablosuHtml(this, "ARIZA_KODU_ID = @a", "@a", id);
+                TanimDetay.ModalAc(this);
+                return;
+            }
             if (e.CommandName == "Duzenle")
             {
                 hfId.Value = id.ToString();

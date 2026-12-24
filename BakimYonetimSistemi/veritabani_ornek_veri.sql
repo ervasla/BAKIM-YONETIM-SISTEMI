@@ -39,13 +39,19 @@ IF NOT EXISTS (SELECT 1 FROM EKIPMANLAR)
      (N'KNV-004', N'Konveyör Bant',   N'Üretim',       N'B Blok - Sevkiyat'),
      (N'TRF-005', N'Dağıtım Trafosu',           N'Elektrik',       N'Trafo Merkezi'),
      (N'JEN-006', N'Jeneratör',                 N'Elektrik',       N'Enerji Binası'),
-     (N'SRV-001', N'Sunucu ve Ağ Switch',       N'Bilgi İşlem',    N'Sistem Odası'),
-     (N'YAZ-002', N'Ana Ağ Yazıcısı',           N'Bilgi İşlem',    N'Ortak Ofis Alanı'),
-     (N'KMR-003', N'Güvenlik Kamera Sistemi',   N'Bilgi İşlem',    N'Danışma / Bina Çevresi'),
-     (N'OLC-001', N'Ölçüm / Test Cihazı',       N'Kalite Kontrol', N'Kalite Laboratuvarı'),
-     (N'KLM-001', N'Laboratuvar Kliması',       N'Kalite Kontrol', N'Kalite Laboratuvarı'),
-     (N'KLM-002', N'Kat İklimlendirme Kliması', N'İdari İşler',    N'İdari Kat'),
-     (N'TRN-001', N'Turnike / Giriş Sistemi',   N'İdari İşler',    N'Ana Giriş')
+     (N'SRV-001', N'Sunucu ve Ağ Switch',           N'Bilgi İşlem',    N'Sistem Odası'),
+     (N'YAZ-002', N'Ana Ağ Yazıcısı',               N'Bilgi İşlem',    N'Ortak Ofis Alanı'),
+     (N'KMR-003', N'Güvenlik Kamera Sistemi',       N'Bilgi İşlem',    N'Danışma / Bina Çevresi'),
+     (N'YAZ-001', N'Kurumsal Yazılım / ERP / Ağ',   N'Bilgi İşlem',    N'Genel Ağ / Sunucu'),
+     (N'AYD-001', N'Ofis Aydınlatma / Priz Hattı',  N'Bilgi İşlem',    N'Bilgi İşlem Ofisi'),
+     (N'OLC-001', N'Ölçüm / Test Cihazı',           N'Kalite Kontrol', N'Kalite Laboratuvarı'),
+     (N'KLM-001', N'Laboratuvar Kliması',           N'Kalite Kontrol', N'Kalite Laboratuvarı'),
+     (N'AYD-002', N'Laboratuvar Aydınlatma Sistemi',N'Kalite Kontrol', N'Kalite Laboratuvarı'),
+     (N'TES-001', N'Laboratuvar Su / Tesisat Hattı',N'Kalite Kontrol', N'Kalite Laboratuvarı'),
+     (N'KLM-002', N'Kat İklimlendirme Kliması',     N'İdari İşler',    N'İdari Kat'),
+     (N'TRN-001', N'Turnike / Giriş Sistemi',       N'İdari İşler',    N'Ana Giriş'),
+     (N'AYD-003', N'Bina Aydınlatma Sistemi',       N'İdari İşler',    N'İdari Kat'),
+     (N'TES-002', N'Bina Su / Sıhhi Tesisat',       N'İdari İşler',    N'İdari Kat')
     ) v (KOD, AD, BIRIM, KONUM);
 
 IF NOT EXISTS (SELECT 1 FROM KULLANICI WHERE KULLANICI_ADI = N'personel1')

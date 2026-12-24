@@ -19,6 +19,9 @@ namespace BakimYonetimSistemi
         protected global::System.Web.UI.WebControls.Literal litBildirimSayaci;
         protected global::System.Web.UI.WebControls.Literal litTumMenu;
         protected global::System.Web.UI.WebControls.Literal litKullanici;
+        protected global::System.Web.UI.WebControls.Literal litProfilBasharf;
+        protected global::System.Web.UI.WebControls.Literal litProfilAdSoyad;
+        protected global::System.Web.UI.WebControls.Literal litProfilRol;
         protected global::System.Web.UI.WebControls.LinkButton btnCikis;
         protected global::System.Web.UI.WebControls.Repeater rptAcilArizalar;
         protected global::System.Web.UI.WebControls.Panel pnlAcilYok;

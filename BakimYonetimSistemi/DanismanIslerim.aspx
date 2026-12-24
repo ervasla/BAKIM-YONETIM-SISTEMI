@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Bana Aktarılan Arızalar" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="DanismanIslerim.aspx.cs" Inherits="BakimYonetimSistemi.DanismanIslerim" %>
+﻿<%@ Page Title="Danışmana Aktarılanlar" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="DanismanIslerim.aspx.cs" Inherits="BakimYonetimSistemi.DanismanIslerim" %>
 <%@ Register Src="~/Kontroller/TalepListesi.ascx" TagPrefix="uc" TagName="TalepListesi" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="AnaIcerik" runat="server">

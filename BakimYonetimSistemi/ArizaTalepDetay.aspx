@@ -105,11 +105,19 @@
                                     <asp:ListItem Value="COZULDU">&nbsp;<span class="text-success fw-semibold">Arıza çözüldü</span></asp:ListItem>
                                     <asp:ListItem Value="DEVAM_EDIYOR">&nbsp;<span class="text-warning fw-semibold">Devam ediyor / çözülemedi</span></asp:ListItem>
                                 </asp:RadioButtonList>
-                                <p class="form-text">Arıza çözüldü seçilirse her iki alan da zorunludur (en az 10 karakter). Devam ediyor seçilirse boş bırakılabilir.</p>
-                                <label class="form-label" id="lblSebep" for="<%= txtSebep.ClientID %>">Tespit Edilen Arıza Sebebi</label>
-                                <asp:TextBox ID="txtSebep" runat="server" TextMode="MultiLine" Rows="3" CssClass="form-control mb-1" MaxLength="2000"
-                                    data-sayac="sayacSebep" placeholder="Arızaya neyin yol açtığını yazın..." />
-                                <div id="sayacSebep" class="form-text mb-2"></div>
+                                <p class="form-text"><asp:Literal ID="litDurumZorunluBilgi" runat="server" Text="Arıza çözüldü seçilirse her iki alan da zorunludur (en az 10 karakter). Devam ediyor seçilirse boş bırakılabilir." /></p>
+                                <asp:PlaceHolder ID="phOncekiSebep" runat="server" Visible="false">
+                                    <div class="alert alert-light border small py-2 px-3 mb-2">
+                                        <span class="text-muted fw-semibold d-block">Önceki tespit edilen arıza sebebi:</span>
+                                        <asp:Literal ID="litOncekiSebep" runat="server" />
+                                    </div>
+                                </asp:PlaceHolder>
+                                <asp:PlaceHolder ID="phSebepAlani" runat="server">
+                                    <label class="form-label" id="lblSebep" for="<%= txtSebep.ClientID %>">Tespit Edilen Arıza Sebebi</label>
+                                    <asp:TextBox ID="txtSebep" runat="server" TextMode="MultiLine" Rows="3" CssClass="form-control mb-1" MaxLength="2000"
+                                        data-sayac="sayacSebep" placeholder="Arızaya neyin yol açtığını yazın..." />
+                                    <div id="sayacSebep" class="form-text mb-2"></div>
+                                </asp:PlaceHolder>
                                 <label class="form-label" id="lblDetay" for="<%= txtDetay.ClientID %>">Yapılan İşlem / Detay</label>
                                 <asp:TextBox ID="txtDetay" runat="server" TextMode="MultiLine" Rows="3" CssClass="form-control mb-1" MaxLength="2000"
                                     data-sayac="sayacDetay" placeholder="Yapılan kontroller, değiştirilen parçalar, kalan işler..." />

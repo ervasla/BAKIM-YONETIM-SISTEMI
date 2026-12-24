@@ -82,6 +82,14 @@
 
     <script src="<%= ResolveUrl("~/Scripts/bootstrap.bundle.min.js") %>"></script>
     <script src="<%= ResolveUrl("~/Scripts/bakim.js?v=2") %>"></script>
+    <script>
+        window.addEventListener('pageshow', function (e) {
+            var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+            if (e.persisted || (nav && nav.type === 'back_forward')) {
+                window.location.replace(window.location.href);
+            }
+        });
+    </script>
     <asp:ContentPlaceHolder ID="SayfaScript" runat="server" />
 </body>
 </html>

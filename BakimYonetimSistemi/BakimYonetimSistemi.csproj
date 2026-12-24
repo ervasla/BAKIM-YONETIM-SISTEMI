@@ -271,6 +271,7 @@
     <Compile Include="Altyapi\Sifreleme.cs" />
     <Compile Include="Altyapi\Talep.cs" />
     <Compile Include="Altyapi\TalepTemizligi.cs" />
+    <Compile Include="Altyapi\TanimDetay.cs" />
     <Compile Include="Altyapi\Veritabani.cs" />
     <Compile Include="Altyapi\Yetki.cs" />
     <Compile Include="Altyapi\YetkiliSayfa.cs">

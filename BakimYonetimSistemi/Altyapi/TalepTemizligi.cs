@@ -29,13 +29,19 @@ namespace BakimYonetimSistemi.Altyapi
                         INSERT INTO EKIPMANLAR (Ekipman_kodu, Ekipman_adi, Birim_id, Konum)
                         SELECT v.KOD, v.AD, B.Birim_id, v.KONUM
                         FROM (VALUES
-                            (N'SRV-001', N'Sunucu ve Ağ Switch',       N'Bilgi İşlem',    N'Sistem Odası'),
-                            (N'YAZ-002', N'Ana Ağ Yazıcısı',           N'Bilgi İşlem',    N'Ortak Ofis Alanı'),
-                            (N'KMR-003', N'Güvenlik Kamera Sistemi',   N'Bilgi İşlem',    N'Danışma / Bina Çevresi'),
-                            (N'OLC-001', N'Ölçüm / Test Cihazı',       N'Kalite Kontrol', N'Kalite Laboratuvarı'),
-                            (N'KLM-001', N'Laboratuvar Kliması',       N'Kalite Kontrol', N'Kalite Laboratuvarı'),
-                            (N'KLM-002', N'Kat İklimlendirme Kliması', N'İdari İşler',    N'İdari Kat'),
-                            (N'TRN-001', N'Turnike / Giriş Sistemi',   N'İdari İşler',    N'Ana Giriş')
+                            (N'SRV-001', N'Sunucu ve Ağ Switch',          N'Bilgi İşlem',    N'Sistem Odası'),
+                            (N'YAZ-002', N'Ana Ağ Yazıcısı',              N'Bilgi İşlem',    N'Ortak Ofis Alanı'),
+                            (N'KMR-003', N'Güvenlik Kamera Sistemi',      N'Bilgi İşlem',    N'Danışma / Bina Çevresi'),
+                            (N'YAZ-001', N'Kurumsal Yazılım / ERP / Ağ',  N'Bilgi İşlem',    N'Genel Ağ / Sunucu'),
+                            (N'AYD-001', N'Ofis Aydınlatma / Priz Hattı', N'Bilgi İşlem',    N'Bilgi İşlem Ofisi'),
+                            (N'OLC-001', N'Ölçüm / Test Cihazı',          N'Kalite Kontrol', N'Kalite Laboratuvarı'),
+                            (N'KLM-001', N'Laboratuvar Kliması',          N'Kalite Kontrol', N'Kalite Laboratuvarı'),
+                            (N'AYD-002', N'Laboratuvar Aydınlatma Sistemi', N'Kalite Kontrol', N'Kalite Laboratuvarı'),
+                            (N'TES-001', N'Laboratuvar Su / Tesisat Hattı', N'Kalite Kontrol', N'Kalite Laboratuvarı'),
+                            (N'KLM-002', N'Kat İklimlendirme Kliması',    N'İdari İşler',    N'İdari Kat'),
+                            (N'TRN-001', N'Turnike / Giriş Sistemi',      N'İdari İşler',    N'Ana Giriş'),
+                            (N'AYD-003', N'Bina Aydınlatma Sistemi',      N'İdari İşler',    N'İdari Kat'),
+                            (N'TES-002', N'Bina Su / Sıhhi Tesisat',      N'İdari İşler',    N'İdari Kat')
                         ) v (KOD, AD, BIRIM, KONUM)
                         INNER JOIN BIRIMLER B ON B.Birim_adi = v.BIRIM AND B.Kayit_durum = 1
                         WHERE NOT EXISTS (SELECT 1 FROM EKIPMANLAR E WHERE E.Ekipman_kodu = v.KOD);");

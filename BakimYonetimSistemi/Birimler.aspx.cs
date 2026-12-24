@@ -83,6 +83,20 @@ namespace BakimYonetimSistemi
             DataRow r = Veritabani.Satir("SELECT * FROM BIRIMLER WHERE Birim_id = @id", "@id", id);
             if (r == null) return;
 
+            if (e.CommandName == "Ekipmanlar")
+            {
+                litModalBaslik.Text = Bicim.Html(r["Birim_adi"]) + " — Ekipmanlar";
+                litModalIcerik.Text = TanimDetay.EkipmanTablosuHtml(id);
+                TanimDetay.ModalAc(this);
+                return;
+            }
+            if (e.CommandName == "Arizalar")
+            {
+                litModalBaslik.Text = Bicim.Html(r["Birim_adi"]) + " — Arıza Kayıtları";
+                litModalIcerik.Text = TanimDetay.ArizaTablosuHtml(this, "TALEP_EDILEN_BIRIM_ID = @b", "@b", id);
+                TanimDetay.ModalAc(this);
+                return;
+            }
             if (e.CommandName == "Duzenle")
             {
                 hfId.Value = id.ToString();

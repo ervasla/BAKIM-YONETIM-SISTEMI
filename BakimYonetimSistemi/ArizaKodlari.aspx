@@ -39,7 +39,14 @@
                                     <tr class="<%# Convert.ToBoolean(Eval("Kayit_durum")) ? "" : "pasif" %>">
                                         <td class="fw-bold text-nowrap"><%# Bicim.Html(Eval("Ariza_kodu")) %></td>
                                         <td><%# Bicim.Html(Eval("Ariza_adi")) %></td>
-                                        <td class="text-center"><%# Eval("KULLANIM") %></td>
+                                        <td class="text-center">
+                                            <asp:LinkButton ID="btnKullanimDetay" runat="server" CommandName="Arizalar" CommandArgument='<%# Eval("Ariza_id") %>'
+                                                Visible='<%# Convert.ToInt32(Eval("KULLANIM")) > 0 %>'
+                                                CssClass="btn btn-sm btn-outline-primary rounded-pill px-2 py-0 fw-semibold" ToolTip="Arızaları göster" CausesValidation="false">
+                                                <%# Eval("KULLANIM") %>
+                                            </asp:LinkButton>
+                                            <asp:Literal runat="server" Visible='<%# Convert.ToInt32(Eval("KULLANIM")) == 0 %>' Text="0" />
+                                        </td>
                                         <td><%# Convert.ToBoolean(Eval("Kayit_durum")) ? "<span class=\"durum-rozet durum-cozuldu\">Aktif</span>" : "<span class=\"durum-rozet durum-kapatildi\">Pasif</span>" %></td>
                                         <td class="text-end text-nowrap">
                                             <asp:LinkButton ID="btnDuzenle" runat="server" CommandName="Duzenle" CommandArgument='<%# Eval("Ariza_id") %>'
@@ -58,6 +65,23 @@
                 <asp:Panel ID="pnlBos" runat="server" Visible="false" CssClass="bos-durum">
                     <i class="fa-solid fa-barcode d-block"></i>Henüz arıza kodu eklenmemiş.
                 </asp:Panel>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="mdlTanimDetay" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content" style="border-radius:16px">
+                <div class="modal-header">
+                    <h2 class="modal-title h5 fw-bold"><asp:Literal ID="litModalBaslik" runat="server" /></h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                </div>
+                <div class="modal-body">
+                    <asp:Literal ID="litModalIcerik" runat="server" />
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Kapat</button>
+                </div>
             </div>
         </div>
     </div>

@@ -84,8 +84,21 @@ namespace BakimYonetimSistemi
             litDurdu.Text = Bicim.BosIse(t["EKIPMAN_DURUMU"]) + " / " + Bicim.BosIse(t["UNITE_DURUMU"]);
             litBeklenen.Text = Bicim.Tarih(t["BEKLENEN_BAKIM_TARIHI"]);
 
-            phKartlama.Visible = t["KARTLAMA_ACIKLAMASI"] != DBNull.Value;
-            litKartlama.Text = Bicim.Html(t["KARTLAMA_ACIKLAMASI"]);
+            string kartlama = Convert.ToString(t["KARTLAMA_ACIKLAMASI"]);
+            phKartlama.Visible = !string.IsNullOrWhiteSpace(kartlama);
+            if (phKartlama.Visible)
+            {
+                string rozet = "";
+                if (kartlama.IndexOf("KIRMIZI ETİKET", StringComparison.OrdinalIgnoreCase) >= 0)
+                    rozet = "<span class=\"badge rounded-pill bg-danger me-2\">KIRMIZI ETİKET</span>";
+                else if (kartlama.IndexOf("SARI ETİKET", StringComparison.OrdinalIgnoreCase) >= 0)
+                    rozet = "<span class=\"badge rounded-pill bg-warning text-dark me-2\">SARI ETİKET</span>";
+
+                if (Durum == TalepDurumu.Cozuldu || Durum == TalepDurumu.Kapatildi)
+                    rozet += "<span class=\"badge rounded-pill bg-success me-2\">YEŞİL ETİKET • Devreye Alınabilir</span>";
+
+                litKartlama.Text = rozet + Bicim.Html(kartlama);
+            }
 
             phDanismanBilgi.Visible = t["DANISMAN_ID"] != DBNull.Value;
             litDanisman.Text = Bicim.Html(t["DANISMAN_ADI"]) +
@@ -250,6 +263,18 @@ namespace BakimYonetimSistemi
             btnUstlen.Visible = Talep.UstlenebilirMi(_talep, k);
             btnIncelemeBasla.Visible = Talep.DurumBildirebilirMi(_talep, k) && d == TalepDurumu.Atandi;
             phDurumBildir.Visible = Talep.DurumBildirebilirMi(_talep, k);
+            if (phDurumBildir.Visible)
+            {
+                string oncekiSebep = OncekiArizaSebebi();
+                bool sebepVar = !string.IsNullOrWhiteSpace(oncekiSebep);
+                phSebepAlani.Visible = !sebepVar;
+                phOncekiSebep.Visible = sebepVar;
+                if (sebepVar)
+                {
+                    litOncekiSebep.Text = Bicim.Html(oncekiSebep);
+                    litDurumZorunluBilgi.Text = "Arıza sebebi daha önce kaydedildiği için yalnızca yapılan işlem alanı sorulmaktadır. Arıza çözüldü seçilirse yapılan işlem zorunludur (en az 10 karakter).";
+                }
+            }
             phDanismanDegerlendir.Visible = Talep.DanismanDegerlendirebilirMi(_talep, k);
 
             phAta.Visible = k.SefMi && aktif && d != TalepDurumu.Cozuldu;
@@ -311,17 +336,28 @@ namespace BakimYonetimSistemi
             Tamam("Kayıt 'İnceleniyor' durumuna alındı.");
         }
 
+        private string OncekiArizaSebebi()
+        {
+            object d = Veritabani.Deger(@"
+                SELECT TOP 1 ARIZA_SEBEBI
+                FROM TALEP_HAREKETLERI
+                WHERE IS_TALEBI_ID = @t AND ARIZA_SEBEBI IS NOT NULL AND LTRIM(RTRIM(ARIZA_SEBEBI)) <> N''
+                ORDER BY HAREKET_ID DESC", "@t", TalepId);
+            return d == null ? null : d.ToString();
+        }
+
         protected void btnDurumKaydet_Click(object sender, EventArgs e)
         {
             if (!Talep.DurumBildirebilirMi(_talep, Kullanici)) { Hata("Bu kayıt için durum bildirme yetkiniz yok."); return; }
 
             string sonuc = rblSonuc.SelectedValue;
-            string sebep = txtSebep.Text.Trim();
+            bool oncekiSebepVar = !string.IsNullOrWhiteSpace(OncekiArizaSebebi());
+            string sebep = oncekiSebepVar ? "" : txtSebep.Text.Trim();
             string detay = txtDetay.Text.Trim();
 
             if (sonuc != TalepDurumu.Cozuldu && sonuc != TalepDurumu.DevamEdiyor) { Hata("Lütfen sonucu seçin: çözüldü veya devam ediyor."); return; }
             bool cozuldu = sonuc == TalepDurumu.Cozuldu;
-            if (cozuldu && sebep.Length < MinMetin) { Hata("Arıza çözüldü seçildiğinde arıza sebebi zorunludur (en az " + MinMetin + " karakter)."); return; }
+            if (cozuldu && !oncekiSebepVar && sebep.Length < MinMetin) { Hata("Arıza çözüldü seçildiğinde arıza sebebi zorunludur (en az " + MinMetin + " karakter)."); return; }
             if (cozuldu && detay.Length < MinMetin) { Hata("Arıza çözüldü seçildiğinde yapılan işlem zorunludur (en az " + MinMetin + " karakter)."); return; }
             string fotoHatasi = Fotograf.Dogrula(fuDurumFoto.PostedFiles);
             if (fotoHatasi != null) { Hata(fotoHatasi); return; }

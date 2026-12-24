@@ -540,6 +540,59 @@
             .nav-menu { gap: 4px; }
             .nav-menu a, .nav-menu summary { padding: 8px; }
             .nav-menu .metin { display: none; }
+            .ust-profil-metin { display: none; }
+        }
+
+        .ust-profil {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 10px 4px 5px !important;
+            border: 1px solid #e2e8f0;
+            border-radius: 999px;
+            background: #f8fafc;
+            text-decoration: none;
+            transition: background .15s, border-color .15s;
+        }
+        .ust-profil:hover {
+            background: #eef2ff;
+            border-color: #cbd5e1;
+        }
+        .ust-profil-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #0f172a;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            flex-shrink: 0;
+        }
+        .ust-profil-metin {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.15;
+            text-align: left;
+        }
+        .ust-profil-ad {
+            font-size: 12px;
+            font-weight: 700;
+            color: #0f172a;
+            white-space: nowrap;
+        }
+        .ust-profil-rol {
+            font-size: 10.5px;
+            font-weight: 600;
+            color: #64748b;
+            white-space: nowrap;
+        }
+        @media (max-width: 900px) {
+            .ust-profil-metin { display: none; }
+            .ust-profil { padding: 4px !important; }
         }
     </style>
 </head>
@@ -579,6 +632,15 @@
                             </asp:LinkButton>
                         </div>
                     </details>
+                </li>
+                <li>
+                    <a href="<%= ResolveUrl("~/Profil") %>" class="ust-profil" title="Profilim">
+                        <span class="ust-profil-avatar"><asp:Literal ID="litProfilBasharf" runat="server" /></span>
+                        <span class="ust-profil-metin">
+                            <span class="ust-profil-ad"><asp:Literal ID="litProfilAdSoyad" runat="server" /></span>
+                            <span class="ust-profil-rol"><asp:Literal ID="litProfilRol" runat="server" /></span>
+                        </span>
+                    </a>
                 </li>
             </ul>
         </header>

@@ -60,6 +60,9 @@ namespace BakimYonetimSistemi.Altyapi
             }
 
             ViewStateUserKey = Session.SessionID;
+            Response.Cache.SetCacheability(HttpCacheability.NoCache);
+            Response.Cache.SetNoStore();
+            Response.Cache.SetExpires(DateTime.UtcNow.AddDays(-1));
             KullaniciTemizligi.SuresiDolanlariSil();
             TalepTemizligi.SuresiDolanIptalleriSil();
             base.OnInit(e);
