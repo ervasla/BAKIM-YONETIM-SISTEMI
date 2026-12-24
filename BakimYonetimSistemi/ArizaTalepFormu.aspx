@@ -130,6 +130,7 @@
                 });
             }
 
+            // [FRONTEND - DİNAMİK JS] Seçilen birime göre yalnızca o birime ait ekipmanları listeler
             function filtrele() {
                 var birimId = ddlBirim.value;
                 var onceki = ddlEkipman.value;
@@ -230,6 +231,7 @@
                     return null;
                 }
 
+                // [FRONTEND - DİNAMİK JS] Seçilen ekipman/birime göre uygun arıza türlerini filtreler
                 function arizaTurleriniFiltrele() {
                     var izinli = izinliKodlar();
                     var onceki = ddlArizaKodu.value;
@@ -279,6 +281,7 @@
                     return p.length === 3 ? (p[2] + '.' + p[1] + '.' + p[0]) : val;
                 }
 
+                // [FRONTEND - DİNAMİK JS] Öncelik (Acil/Normal) ve tarihe göre Kırmızı/Sarı Etiket üretir
                 function kartlamaGuncelle() {
                     var oncelik = seciliRadio(rblOncelik) || 'Normal';
                     var acil = oncelik === 'Acil';

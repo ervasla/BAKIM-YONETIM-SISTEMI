@@ -27,6 +27,7 @@ namespace BakimYonetimSistemi
             r.Headers.Remove("X-Powered-By");
         }
 
+        // [HATA YÖNETİMİ] Yakalanmayan hataları veritabanına (ISLEM_KAYITLARI) loglar ve Hata.aspx'e yönlendirir
         /// <summary>Yakalanmayan hatalar günlüğe yazılır; kullanıcı Hata sayfasına yönlendirilir (Web.config customErrors).</summary>
         void Application_Error(object sender, EventArgs e)
         {

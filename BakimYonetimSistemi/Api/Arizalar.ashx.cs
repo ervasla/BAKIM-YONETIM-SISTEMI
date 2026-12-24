@@ -21,6 +21,7 @@ namespace BakimYonetimSistemi.Api
 
         public bool IsReusable { get { return false; } }
 
+        // [REST API - GİRİŞ NOKTASI] HTTP metoduna (GET/POST/PUT/DELETE) göre JSON yanıt ve durum kodu döner
         public void ProcessRequest(HttpContext context)
         {
             context.Response.ContentType = "application/json; charset=utf-8";

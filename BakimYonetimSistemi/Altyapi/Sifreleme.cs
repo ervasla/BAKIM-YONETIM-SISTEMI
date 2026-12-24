@@ -16,6 +16,7 @@ namespace BakimYonetimSistemi.Altyapi
         private const int TuzUzunlugu = 16;
         private const int OzetUzunlugu = 32;
 
+        // [GÜVENLİK - ŞİFRE ÖZETLEME] 16 byte rastgele salt ile 100.000 tur PBKDF2-SHA256 uygular (düz metin saklanmaz)
         public static string Ozetle(string sifre)
         {
             byte[] tuz = new byte[TuzUzunlugu];
@@ -29,6 +30,7 @@ namespace BakimYonetimSistemi.Altyapi
             return string.Join("$", Onek, TurSayisi, Convert.ToBase64String(tuz), Convert.ToBase64String(ozet));
         }
 
+        // [GÜVENLİK - DOĞRULAMA] Kayıtlı tuz ve tur sayısıyla özeti yeniden hesaplayıp karşılaştırır
         public static bool Dogrula(string sifre, string kayitliOzet)
         {
             if (string.IsNullOrEmpty(sifre) || string.IsNullOrEmpty(kayitliOzet))

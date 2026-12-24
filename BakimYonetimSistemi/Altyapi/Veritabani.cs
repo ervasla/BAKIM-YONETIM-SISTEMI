@@ -27,6 +27,7 @@ namespace BakimYonetimSistemi.Altyapi
             return con;
         }
 
+        // [GÜVENLİK - SQL INJECTION ÖNLEMİ] Tüm sorgular SqlCommand parametresiyle çalıştırılır; metin birleştirme yapılmaz
         /// <summary>Parametreleri "@ad", deger, "@ad2", deger2 ... sırasıyla alır.</summary>
         private static SqlCommand KomutOlustur(SqlConnection con, string sql, object[] parametreler, SqlTransaction tx = null)
         {
@@ -93,6 +94,7 @@ namespace BakimYonetimSistemi.Altyapi
             }
         }
 
+        // [VERİ BÜTÜNLÜĞÜ - TRANSACTION] Çok adımlı sorguları tek işlemde çalıştırır; hata halinde Rollback yapar
         /// <summary>Birden fazla sorguyu tek işlem (transaction) içinde çalıştırmak için.</summary>
         public static void Islem(Action<IslemBaglami> islem)
         {

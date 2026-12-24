@@ -21,6 +21,7 @@ namespace BakimYonetimSistemi.Altyapi
 
         protected OturumKullanicisi Kullanici { get { return Oturum.Kullanici; } }
 
+        // [YETKİLENDİRME - RBAC] Sayfa açılmadan önce oturum, şifre değişimi, KVKK onayı ve rol yetkisini denetler
         protected override void OnInit(EventArgs e)
         {
             // Liste ve detay sayfaları geri tuşuyla önbellekten açılınca atama gibi
@@ -59,6 +60,7 @@ namespace BakimYonetimSistemi.Altyapi
                 return;
             }
 
+            // [GÜVENLİK - CSRF & ÖNBELLEK] Form gönderimlerini oturuma bağlar ve geri tuşunda eski veriyi engeller
             ViewStateUserKey = Session.SessionID;
             Response.Cache.SetCacheability(HttpCacheability.NoCache);
             Response.Cache.SetNoStore();

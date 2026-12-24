@@ -56,6 +56,7 @@ namespace BakimYonetimSistemi
 
                 int id = Convert.ToInt32(k["KULLANICI_ID"]);
 
+                // [GÜVENLİK - BRUTE FORCE] 5 hatalı deneme sonrası hesap 15 dakika kilitliyse girişi engeller
                 if (k["KILIT_BITIS"] != DBNull.Value && Convert.ToDateTime(k["KILIT_BITIS"]) > DateTime.Now)
                 {
                     int kalan = (int)Math.Ceiling((Convert.ToDateTime(k["KILIT_BITIS"]) - DateTime.Now).TotalMinutes);
@@ -63,6 +64,7 @@ namespace BakimYonetimSistemi
                     return;
                 }
 
+                // [GÜVENLİK - HASH DOĞRULAMA] Girilen şifre PBKDF2-SHA256 özeti ile sabit süreli karşılaştırılır
                 if (!Sifreleme.Dogrula(sifre, k["SIFRE_HASH"].ToString()))
                 {
                     int deneme = Convert.ToInt32(k["HATALI_GIRIS_SAYISI"]) + 1;
