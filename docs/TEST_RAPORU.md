@@ -27,6 +27,15 @@ Bu belge, **Bakım Onarım Yönetim Sistemi** üzerinde gerçekleştirilen fonks
 | `CRUD-04` | İptal edilmiş arızanın Şef tarafından kalıcı silinmesi | Kayıt, hareketler ve diskteki fotoğraflar silinir; `ARIZA_SILINDI` loglanır. | ✅ Başarılı |
 | `CRUD-05` | Tanımlar ekranlarında sayı rozetlerine tıklanması | Yeni sayfa açılmadan sayfa içi modal içinde ilgili ekipman/arıza tablosu açılır. | ✅ Başarılı |
 
-## 4. Derleme (Build) Doğrulaması
+## 4. API Testleri (`/Api/Arizalar.ashx`)
+| Test No | Senaryo | Beklenen Sonuç | Durum |
+| :---: | :--- | :--- | :---: |
+| `API-01` | Oturum açmadan `GET /Api/Arizalar.ashx` isteği gönderilmesi | `401 Unauthorized` HTTP kodu ve JSON hata mesajı döner. | ✅ Başarılı |
+| `API-02` | Giriş yapılmış oturumla `GET /Api/Arizalar.ashx` ve `?id=...` | `200 OK` ile JSON formatında arıza listesi / tek kayıt döner. | ✅ Başarılı |
+| `API-03` | `POST /Api/Arizalar.ashx` ile eksik veya 10 karakterden kısa açıklama | `400 Bad Request` ile doğrulama hatası JSON döner; geçerli JSON ile `201 Created` döner. | ✅ Başarılı |
+| `API-04` | `PUT /Api/Arizalar.ashx?id=...` ile güncelleme | Yetkili kullanıcıda `200 OK`, yetkisizde `403 Forbidden`, olmayan kayıtta `404 Not Found` döner. | ✅ Başarılı |
+| `API-05` | `DELETE /Api/Arizalar.ashx?id=...` ile iptal/silme | Personel rolünde `403 Forbidden`, Şef rolünde `200 OK` döner. | ✅ Başarılı |
+
+## 5. Derleme (Build) Doğrulaması
 * **Araç:** MSBuild (Visual Studio / .NET Framework 4.7.2, `Debug` yapılandırması)
 * **Sonuç:** `BakimYonetimSistemi.dll` uyarısız ve hatasız derlendi (`Exit code: 0`).
