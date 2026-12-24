@@ -112,6 +112,7 @@
     <Content Include="Birimler.aspx" />
     <Content Include="DanismanIslerim.aspx" />
     <Content Include="Ekipmanlar.aspx" />
+    <Content Include="Api\Arizalar.ashx" />
     <Content Include="Foto.ashx" />
     <Content Include="GelenArizalar.aspx" />
     <Content Include="Hata.aspx" />
@@ -276,6 +277,9 @@
     <Compile Include="Altyapi\Yetki.cs" />
     <Compile Include="Altyapi\YetkiliSayfa.cs">
       <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Api\Arizalar.ashx.cs">
+      <DependentUpon>Arizalar.ashx</DependentUpon>
     </Compile>
     <Compile Include="Kontroller\TalepListesi.ascx.cs">
       <DependentUpon>TalepListesi.ascx</DependentUpon>
