@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bakım Onarım Yönetim Sistemi — Proje Sunumu</title>
+  <style>
+    :root {
+      --bg: #0b132b;
+      --card: #162244;
+      --card-border: rgba(255,255,255,0.1);
+      --accent: #ef4444;
+      --accent-soft: rgba(239,68,68,0.15);
+      --blue: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #050814;
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .deck {
+      width: min(96vw, 1120px);
+      height: min(86vh, 650px);
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.65);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .slide {
+      display: none;
+      flex: 1;
+      padding: 44px 52px;
+      overflow-y: auto;
+      animation: fadeIn .25s ease;
+    }
+    .slide.active { display: flex; flex-direction: column; justify-content: center; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: #fca5a5;
+      border: 1px solid rgba(239,68,68,0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      align-self: flex-start;
+    }
+    h1 { font-size: 38px; line-height: 1.2; margin-bottom: 14px; }
+    h2 { font-size: 28px; margin-bottom: 18px; color: #ffffff; }
+    p.lead { font-size: 17px; color: var(--muted); line-height: 1.6; max-width: 780px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .box {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .box h3 { font-size: 15px; color: var(--blue); margin-bottom: 8px; }
+    .box p, .box li { font-size: 13.5px; color: #cbd5e1; line-height: 1.5; }
+    .box ul { padding-left: 18px; }
+    .box li { margin-bottom: 4px; }
+
+    code {
+      background: rgba(15, 23, 42, 0.85);
+      color: #7dd3fc;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 12.5px;
+    }
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .arrow { color: var(--amber); font-weight: 700; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+    th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--card-border); }
+    th { color: var(--blue); font-size: 12px; text-transform: uppercase; letter-spacing: 0.4px; }
+
+    .controls {
+      width: min(96vw, 1120px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .btn:hover { background: #1e2f5c; }
+    @media (max-width: 780px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .slide { padding: 24px; }
+      h1 { font-size: 26px; }
+      h2 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <!-- 1. Kapak -->
+    <section class="slide active">
+      <span class="tag">İnternet Programlama Dersi • Proje Sunumu</span>
+      <h1>Bakım Onarım Yönetim Sistemi</h1>
+      <p class="lead">
+        Endüstriyel tesisler için geliştirilmiş; rol tabanlı yetkilendirme, arıza yaşam döngüsü takibi,
+        KVKK uyumluluğu ve JSON REST API desteğine sahip web tabanlı bakım yönetim portalı.
+      </p>
+      <div class="grid-4" style="margin-top:26px;">
+        <div class="box"><h3>Teknoloji</h3><p>ASP.NET Web Forms (.NET 4.7.2, C#)</p></div>
+        <div class="box"><h3>Veritabanı</h3><p>Microsoft SQL Server (<code>bakim_yonetim_web</code>)</p></div>
+        <div class="box"><h3>Frontend</h3><p>HTML5, CSS3, Bootstrap 5, JS</p></div>
+        <div class="box"><h3>API &amp; Güvenlik</h3><p>JSON REST API, PBKDF2-SHA256</p></div>
+      </div>
+    </section>
+
+    <!-- 2. Amaç ve Roller -->
+    <section class="slide">
+      <span class="tag">1. Gereksinim Analizi</span>
+      <h2>Projenin Amacı ve 4 Kullanıcı Rolü</h2>
+      <p class="lead">Kağıt/sözlü arıza bildirimini ortadan kaldırıp arızaları merkezî, ölçülebilir ve izlenebilir hale getirmek.</p>
+      <div class="grid-2">
+        <div class="box">
+          <h3>1. Personel</h3>
+          <ul>
+            <li>Arıza kaydı oluşturur (birim, ekipman, arıza türü, fotoğraf).</li>
+            <li>Kendi bildirdiği arızaları takip eder, ek bilgi/fotoğraf ekler.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>2. Bakım Onarım Personeli</h3>
+          <ul>
+            <li>Gelen arızaları görür, iş üstlenir.</li>
+            <li>İnceleme başlatır; arıza sebebi ve yapılan işlemi bildirir.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>3. Bakım Onarım Şefi (Yönetici)</h3>
+          <ul>
+            <li>Tüm arızaları yönetir, personel/danışman atar, çözüm onaylar.</li>
+            <li>Kullanıcı, Rol-Ekran Yetkisi, Birim/Ekipman/Arıza Kodu yönetir.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>4. Dış Danışman</h3>
+          <ul>
+            <li>Kurum içinde çözülemeyen ve kendisine aktarılan arızaları görür.</li>
+            <li>Teknik değerlendirme ve çözüm önerisi yazar.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Arıza Yaşam Döngüsü -->
+    <section class="slide">
+      <span class="tag">2. İş Mantığı &amp; Arayüz</span>
+      <h2>Arıza Yaşam Döngüsü ve Akıllı Form</h2>
+      <div class="flow">
+        <div class="pill">ACIK</div><span class="arrow">→</span>
+        <div class="pill">ATANDI</div><span class="arrow">→</span>
+        <div class="pill">INCELENIYOR</div><span class="arrow">→</span>
+        <div class="pill">DEVAM_EDIYOR / DANISMANDA</div><span class="arrow">→</span>
+        <div class="pill">COZULDU</div><span class="arrow">→</span>
+        <div class="pill">KAPATILDI</div>
+      </div>
+      <div class="grid-2" style="margin-top:20px;">
+        <div class="box">
+          <h3>Akıllı Form Özellikleri (<code>ArizaTalepFormu.aspx</code>)</h3>
+          <ul>
+            <li><strong>Birime göre ekipman filtresi:</strong> Yalnızca seçilen birimin cihazları listelenir.</li>
+            <li><strong>Ekipmana göre arıza türü filtresi:</strong> Alakasız kodlar gizlenir; istisna için "Tümünü göster" seçeneği vardır.</li>
+            <li><strong>Otomatik Kartlama:</strong> Acil = <em>KIRMIZI ETİKET</em>, Normal = <em>SARI ETİKET</em> + tarih rozeti.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Kullanılabilirlik İyileştirmeleri</h3>
+          <ul>
+            <li>Ana Sayfa'da <strong>Acil Bildirimler</strong> detay kartları ve profil rozeti.</li>
+            <li>Tanımlar sayfalarında sayı rozetlerine basınca <strong>sayfa içi modal</strong>.</li>
+            <li>Geri dönüşlerde önbellek temizliği ile güncel veri gösterimi.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Veritabanı Mimarisi -->
+    <section class="slide">
+      <span class="tag">3. Veritabanı Tasarımı</span>
+      <h2>SQL Server İlişkisel Şema (<code>veritabani_kurulum.sql</code>)</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Temel Tablolar</h3>
+          <ul>
+            <li><code>KULLANICI</code>, <code>ROLLER</code>, <code>EKRANLAR</code>, <code>ROL_EKRAN_YETKI</code></li>
+            <li><code>BIRIMLER</code>, <code>EKIPMANLAR</code>, <code>ARIZA_KODLARI</code></li>
+            <li><code>TALEPLER</code>, <code>TALEP_HAREKETLERI</code>, <code>TALEP_FOTOGRAFLARI</code></li>
+            <li><code>BILDIRIMLER</code>, <code>KVKK_ONAYLARI</code>, <code>ISLEM_KAYITLARI</code></li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Bütünlük ve Veri Yönetimi</h3>
+          <ul>
+            <li>Her tabloda <code>IDENTITY</code> Primary Key ve tablolar arası Foreign Key kısıtlamaları.</li>
+            <li><code>TR_TALEPLER_SON_GUNCELLEME</code> trigger'ı ile otomatik tarih güncelleme.</li>
+            <li><code>Veritabani.Islem(...)</code> ile çok adımlı işlemlerde Transaction güvenliği.</li>
+            <li>Anonimleştirilen kullanıcılar ve iptal edilen arızalar için 7 günlük otomatik temizlik.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. API ve Güvenlik -->
+    <section class="slide">
+      <span class="tag">4. API &amp; Web Güvenliği</span>
+      <h2>REST API ve Güvenlik Mekanizmaları</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>JSON REST API (<code>/Api/Arizalar.ashx</code>)</h3>
+          <table>
+            <tr><th>Metot</th><th>İşlev</th><th>Kodlar</th></tr>
+            <tr><td><code>GET</code></td><td>Liste / Tek kayıt JSON</td><td>200, 403, 404</td></tr>
+            <tr><td><code>POST</code></td><td>Yeni arıza oluşturma</td><td>201, 400</td></tr>
+            <tr><td><code>PUT</code></td><td>Açıklama/öncelik güncelleme</td><td>200, 400, 403</td></tr>
+            <tr><td><code>DELETE</code></td><td>İptal / Kalıcı silme (Şef)</td><td>200, 403, 404</td></tr>
+          </table>
+        </div>
+        <div class="box">
+          <h3>Güvenlik Önlemleri</h3>
+          <ul>
+            <li><strong>Şifreleme:</strong> PBKDF2-SHA256 (100.000 tur + 16 byte salt).</li>
+            <li><strong>SQL Injection:</strong> Tüm sorgular <code>SqlCommand</code> parametreli.</li>
+            <li><strong>Brute-Force:</strong> 5 hatalı girişte 15 dakika kilit.</li>
+            <li><strong>Yetkilendirme:</strong> <code>YetkiliSayfa</code> + dinamik <code>ROL_EKRAN_YETKI</code>.</li>
+            <li><strong>Dosya/XSS/CSRF:</strong> <code>App_Data</code> + <code>Foto.ashx</code>, <code>HtmlEncode</code>, <code>ViewStateUserKey</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Git, Test ve Kapanış -->
+    <section class="slide">
+      <span class="tag">5. GitHub, Test ve Dokümantasyon</span>
+      <h2>Teslim Kapsamı ve Teşekkürler</h2>
+      <div class="grid-3">
+        <div class="box">
+          <h3>GitHub Yönetimi</h3>
+          <ul>
+            <li>Düzenli commit geçmişi</li>
+            <li><code>README.md</code> kurulum rehberi</li>
+            <li>Temiz klasör mimarisi</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Dokümantasyon</h3>
+          <ul>
+            <li><code>docs/GEREKSINIM_ANALIZI.md</code></li>
+            <li><code>docs/API_DOKUMANTASYONU.md</code></li>
+            <li><code>docs/TEST_RAPORU.md</code></li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Test &amp; Hata Yönetimi</h3>
+          <ul>
+            <li><code>Global.asax</code> + <code>Hata.aspx</code></li>
+            <li><code>ISLEM_KAYITLARI</code> denetim günlüğü</li>
+            <li>MSBuild hatasız derleme</li>
+          </ul>
+        </div>
+      </div>
+      <p class="lead" style="margin-top:26px; color:#e2e8f0;">
+        Dinlediğiniz için teşekkürler. Canlı uygulama ve kod üzerinden sorularınızı yanıtlayabilirim.
+      </p>
+    </section>
+  </div>
+
+  <div class="controls">
+    <button class="btn" onclick="degistir(-1)">← Önceki</button>
+    <span id="sayac">1 / 6</span>
+    <button class="btn" onclick="degistir(1)">Sonraki →</button>
+  </div>
+
+  <script>
+    var slaytlar = document.querySelectorAll('.slide');
+    var idx = 0;
+    function goster(i) {
+      idx = Math.max(0, Math.min(slaytlar.length - 1, i));
+      for (var k = 0; k < slaytlar.length; k++) slaytlar[k].classList.toggle('active', k === idx);
+      document.getElementById('sayac').textContent = (idx + 1) + ' / ' + slaytlar.length;
+    }
+    function degistir(fark) { goster(idx + fark); }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === ' ') degistir(1);
+      else if (e.key === 'ArrowLeft') degistir(-1);
+    });
+  </script>
+</body>
+</html>

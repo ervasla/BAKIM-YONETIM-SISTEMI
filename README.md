@@ -42,3 +42,4 @@ Endüstriyel tesisler ve işletmeler için geliştirilmiş, rol tabanlı yetkile
 * [Gereksinim Analizi Dokümanı (GAD)](docs/GEREKSINIM_ANALIZI.md)
 * [API Dokümantasyonu](docs/API_DOKUMANTASYONU.md)
 * [Test ve Doğrulama Raporu](docs/TEST_RAPORU.md)
+* [Proje Sunumu (HTML Slayt)](docs/PROJE_SUNUMU.html)
